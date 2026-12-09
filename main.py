@@ -4,6 +4,10 @@ Reads the batch of mazes from /input/<id>.in and writes one answer line per
 maze to /output/<id>.out: the fewest 4-directional steps from 'S' to 'E',
 or -1 if unreachable. Standard input/output are NOT used.
 
+The harness may stage the case elsewhere and say so with MAKEFUN_INPUT_DIR
+and MAKEFUN_OUTPUT_DIR (the local process driver does this per case); those
+win when set, otherwise the paths above are used.
+
 Method (stdlib only, no network, no local imports):
   * The grid is packed into one Python int (one bit per cell, padded with a
     wall border so shifts never wrap between rows). A BFS layer is then a
@@ -107,9 +111,11 @@ def _solve_maze(rows, r, c):
 
 
 def main():
-    names = sorted(os.listdir('/input'))
+    in_dir = os.environ.get('MAKEFUN_INPUT_DIR', '/input')
+    out_dir = os.environ.get('MAKEFUN_OUTPUT_DIR', '/output')
+    names = sorted(os.listdir(in_dir))
     name = next((n for n in names if n.endswith('.in')), names[0])
-    with open('/input/' + name, 'rb') as f:
+    with open(in_dir + '/' + name, 'rb') as f:
         data = f.read()
     lines = data.split(b'\n')
     t = int(lines[0])
@@ -122,8 +128,8 @@ def main():
         i += r
         out.append(str(_solve_maze(rows, r, c)))
     cid = name[:-3] if name.endswith('.in') else name
-    os.makedirs('/output', exist_ok=True)
-    with open('/output/' + cid + '.out', 'wb') as f:
+    os.makedirs(out_dir, exist_ok=True)
+    with open(out_dir + '/' + cid + '.out', 'wb') as f:
         f.write(('\n'.join(out) + '\n').encode())
 
 

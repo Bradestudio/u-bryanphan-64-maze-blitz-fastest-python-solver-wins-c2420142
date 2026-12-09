@@ -9,7 +9,9 @@ Entry for make.fun bounty
 `main.py` (Python 3.13, stdlib only) reads a batch of mazes from
 `/input/<id>.in` and writes one answer per maze to `/output/<id>.out`:
 the fewest 4-directional steps from `S` to `E`, or `-1` if unreachable.
-File I/O only — stdin/stdout are not used.
+File I/O only — stdin/stdout are not used. When the harness stages a case
+elsewhere it says so with `MAKEFUN_INPUT_DIR` / `MAKEFUN_OUTPUT_DIR`, which
+the program honors (falling back to `/input` and `/output`).
 
 ## Method
 
